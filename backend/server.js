@@ -33,6 +33,17 @@ app.use(
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 
+// Root endpoint so opening the backend URL directly shows a friendly status
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    status: 'ok',
+    message: 'SocialPlanet Mini Social Post API is running',
+    health: '/api/health',
+    posts: '/api/posts',
+  });
+});
+
 // Health check endpoint (useful for Render deployment monitoring)
 app.get('/api/health', (req, res) => {
   res.status(200).json({
